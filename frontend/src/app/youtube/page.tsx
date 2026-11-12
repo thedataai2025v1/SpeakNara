@@ -2,7 +2,19 @@
 
 import { useState } from "react";
 
-import { FeedbackCard, type FeedbackData } from "../components/FeedbackCard";
+import FeedbackCard from "../components/FeedbackCard";
+
+// Local type matching FeedbackCard's interface
+interface FeedbackData {
+  score?: number;
+  wpm?: number;
+  word_count?: number;
+  duration?: number;
+  strengths?: string[];
+  areas_for_improvement?: string[];
+  specific_suggestions?: string[];
+  score_rationale?: string;
+}
 import Navbar from "../components/Navbar";
 
 export default function YouTubePage() {

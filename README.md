@@ -9,7 +9,7 @@ AI-powered Lak public speaking coach, similar to Yoodli.
 ## Quick start (local development)
 
 ### Prerequisites
-- **Python 3.12+**
+- **Python 3.12+** (and either **pip** or **Poetry**)
 - **Node.js 18+** (with npm)
 - A **.env** file in `backend/` (copy from `.env.example` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `EURON_MODEL`)
 
@@ -19,7 +19,10 @@ AI-powered Lak public speaking coach, similar to Yoodli.
 cd backend
 python -m venv .venv                  # first time only
 .\.venv\Scripts\Activate.ps1          # activate venv (Windows)
-pip install -r requirements.txt        # first time only
+# Option A — pip:
+pip install -r requirements.txt       # first time only (faster-whisper line is commented out; uncomment if needed)
+# Option B — Poetry (includes all deps including faster-whisper):
+# poetry install
 python -m uvicorn main:app --reload --port 8000
 ```
 
@@ -70,14 +73,22 @@ curl http://localhost:8000/health
 ### 5. Run automated tests
 
 ```powershell
-# Backend (activate venv first: `.\.venv\Scripts\Activate.ps1`)
+# Backend (activate venv first)
 cd backend
 python -m pytest -v
 
-# Frontend (lint + e2e)
+# Frontend unit tests (vitest)
+cd frontend
+npm run test
+
+# Frontend lint
 cd frontend
 npm run lint
-npx playwright test                   # e2e tests (requires `npx playwright install chromium` first)
+
+# E2E tests (Playwright)
+cd frontend
+npx playwright install chromium       # first time only
+npx playwright test
 ```
 
 ---
