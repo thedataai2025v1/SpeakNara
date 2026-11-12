@@ -19,10 +19,7 @@ AI-powered Lak public speaking coach, similar to Yoodli.
 cd backend
 python -m venv .venv                  # first time only
 .\.venv\Scripts\Activate.ps1          # activate venv (Windows)
-# Option A — pip:
-pip install -r requirements.txt       # first time only (faster-whisper line is commented out; uncomment if needed)
-# Option B — Poetry (includes all deps including faster-whisper):
-# poetry install
+pip install -r requirements.txt       # first time only
 python -m uvicorn main:app --reload --port 8000
 ```
 
@@ -35,10 +32,8 @@ In a second terminal:
 ```powershell
 cd frontend
 npm install                            # first time only
-npm run dev
+npm run dev                            # starts at http://localhost:3000
 ```
-
-The app runs at **http://localhost:3000**.
 
 ### 3. Practice modes available
 
