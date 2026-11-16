@@ -223,11 +223,14 @@ export default function AudioRecorder({
       const formData = new FormData();
       formData.append("file", blob, "recording.webm");
 
+      const headers: Record<string, string> = {};
+      if (session?.access_token) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch(`${API_URL}/api/v1/audio/upload`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${session?.access_token}`,
-        },
+        headers,
         body: formData,
       });
 

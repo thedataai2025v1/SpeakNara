@@ -5,6 +5,8 @@ import Navbar from "../components/Navbar";
 import AudioRecorder from "../components/AudioRecorder";
 import FeedbackCard from "../components/FeedbackCard";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 interface GeneratedTopic {
   topic: string;
   keywords: string[];
@@ -23,7 +25,7 @@ export default function TableTopicsPage() {
     setState("loading");
     setErrorMessage("");
     try {
-      const res = await fetch("/api/v1/table-topics/generate", {
+      const res = await fetch(`${API_URL}/api/v1/table-topics/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });

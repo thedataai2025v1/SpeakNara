@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from api.deps import get_current_user
+from api.deps import get_current_user_optional
 from services.audio_upload import AudioUploadError, validate_audio
 
 router = APIRouter()
@@ -25,7 +25,7 @@ class UploadResponse(BaseModel):
 @router.post("/upload", responses={422: {"model": dict}})
 async def upload_audio(
     file: UploadFile,
-    user_info = Depends(get_current_user),
+    user_info = Depends(get_current_user_optional),
 ):
     """Upload and validate an audio file for speech evaluation."""
     try:

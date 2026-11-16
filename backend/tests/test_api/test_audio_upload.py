@@ -59,8 +59,8 @@ async def test_upload_audio_empty_file():
     assert response.status_code in (401, 422)
 
 
-async def test_upload_audio_requires_auth():
-    """Require authentication for upload."""
+async def test_upload_audio_allows_anonymous():
+    """Allow anonymous uploads for demo (no auth required)."""
     from backend.main import app
 
     transport = ASGITransport(app=app)
@@ -68,7 +68,7 @@ async def test_upload_audio_requires_auth():
         files = {"file": ("test.wav", b"\x00" * 1024, "audio/wav")}
         response = await client.post("/api/v1/audio/upload", files=files)
 
-    assert response.status_code == 401
+    assert response.status_code == 200
 
 
 async def test_upload_audio_mime_mismatch():

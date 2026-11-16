@@ -54,7 +54,8 @@ def validate_audio(
             f"Supported: {', '.join(sorted(SUPPORTED_FORMATS))}"
         )
 
-    if mime_type.lower() not in allowed_mimes:
+    mime_base = mime_type.split(";")[0].strip().lower()
+    if mime_base not in allowed_mimes:
         raise AudioUploadError(
             f"Invalid MIME type mismatch: '{mime_type}' does not match format '{ext}'"
         )

@@ -5,6 +5,8 @@ import Navbar from "../components/Navbar";
 import AudioRecorder from "../components/AudioRecorder";
 import FeedbackCard from "../components/FeedbackCard";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface FeedbackData {
@@ -37,7 +39,7 @@ export default function StorytellingPage() {
     setError(null);
     setFeedback(null);
     try {
-      const res = await fetch("/api/v1/storytelling/generate", {
+      const res = await fetch(`${API_URL}/api/v1/storytelling/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });

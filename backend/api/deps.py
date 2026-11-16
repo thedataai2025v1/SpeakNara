@@ -33,6 +33,21 @@ async def get_current_user(
     return get_user_from_payload(payload)
 
 
+async def get_current_user_optional(
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> dict | None:
+    """Extract the current user if a valid token is present; otherwise return None."""
+    if not credentials:
+        return None
+
+    try:
+        payload = decode_jwt(credentials.credentials)
+    except Exception:
+        return None
+
+    return get_user_from_payload(payload)
+
+
 async def require_admin(user: dict = Depends(get_current_user)) -> dict:
     """Require the current user to have admin role."""
     if user.get("role") != "admin":

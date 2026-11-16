@@ -9,19 +9,31 @@ AI-powered Lak public speaking coach, similar to Yoodli.
 ## Quick start (local development)
 
 ### Prerequisites
-- **Python 3.12+** (and either **pip** or **Poetry**)
+- **Python 3.12+** (with **pip**)
 - **Node.js 18+** (with npm)
-- A **.env** file in `backend/` (copy from `.env.example` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `EURON_MODEL`)
+- `.env` files in `backend/` and `frontend/` (copy from `.env.example` / `.env.example.local` and fill in values — see [Environment setup](#environment-setup) below)
 
 ### 1. Backend
 
-```powershell
+```bash
 cd backend
 python -m venv .venv                  # first time only
-.\.venv\Scripts\Activate.ps1          # activate venv (Windows)
+
+# Activate the virtual environment:
+#   Command Prompt:  .venv\Scripts\activate.bat
+#   PowerShell:      .\.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt       # first time only
+
+# Set PYTHONPATH so the `backend` package can be found:
+#   Command Prompt:  set PYTHONPATH=%CD%\..
+#   PowerShell:      $env:PYTHONPATH = ".."
+#   macOS / Linux:   export PYTHONPATH=..
+
 python -m uvicorn main:app --reload --port 8000
 ```
+
+> **Why set `PYTHONPATH`?** The code imports `backend.*` (e.g., `from backend.core.settings import settings`). When you `cd` into `backend/`, Python needs the parent directory on its path to find the `backend` package.
 
 The API runs at **http://localhost:8000**.
 
@@ -29,7 +41,7 @@ The API runs at **http://localhost:8000**.
 
 In a second terminal:
 
-```powershell
+```bash
 cd frontend
 npm install                            # first time only
 npm run dev                            # starts at http://localhost:3000
@@ -48,7 +60,7 @@ npm run dev                            # starts at http://localhost:3000
 
 ### 4. Test backend endpoints (from a third terminal)
 
-```powershell
+```bash
 # Table Topics
 curl -X POST http://localhost:8000/api/v1/table-topics/generate
 
@@ -67,7 +79,7 @@ curl http://localhost:8000/health
 
 ### 5. Run automated tests
 
-```powershell
+```bash
 # Backend (activate venv first)
 cd backend
 python -m pytest -v
@@ -85,5 +97,34 @@ cd frontend
 npx playwright install chromium       # first time only
 npx playwright test
 ```
+
+### Environment setup
+
+#### Backend `backend/.env`
+
+```env
+# Get from Supabase Dashboard → Project Settings → API
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_KEY=sb_secret_...
+
+# JWT Secret (required for auth)
+# Supabase Dashboard → Project Settings → API → JWT Secret
+SUPABASE_JWT_SECRET=your-jwt-secret-here
+
+# Euron AI API
+EURI_API_KEY=euri-...
+LLM_MODEL=claude-sonnet-5-5
+LLM_BASE_URL=https://api.euron.one/api/v1/euri
+```
+
+#### Frontend `frontend/.env.local`
+
+```env
+# Get from Supabase Dashboard → Project Settings → API
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+```
+
+> **Tip:** The `SUPABASE_SERVICE_KEY` (secret, for backend only) and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (public, for frontend) both come from the same Supabase project API settings page.
 
 ---
